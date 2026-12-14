@@ -1,0 +1,77 @@
+@baseUrl = http://localhost:3000
+
+### Health check
+GET {{baseUrl}}/health
+
+### Create book
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "isbn": "9780131103627",
+  "title": "The C Programming Language",
+  "stock": 3
+}
+
+### Get all books
+GET {{baseUrl}}/api/books
+
+### Search books
+GET {{baseUrl}}/api/books?q=programming&page=1
+
+### Get one book (replace with returned MongoDB ObjectId)
+GET {{baseUrl}}/api/books/REPLACE_WITH_BOOK_ID
+
+### Update book (PUT requires all fields)
+PUT {{baseUrl}}/api/books/REPLACE_WITH_BOOK_ID
+Content-Type: application/json
+
+{
+  "isbn": "9780131103627",
+  "title": "The C Programming Language - Updated",
+  "stock": 5
+}
+
+### Create member
+POST {{baseUrl}}/api/members
+Content-Type: application/json
+
+{
+  "name": "Ahmed Ali",
+  "email": "ahmed@example.com"
+}
+
+### Get members
+GET {{baseUrl}}/api/members
+
+### Get member (replace with returned ObjectId)
+GET {{baseUrl}}/api/members/REPLACE_WITH_MEMBER_ID
+
+### Update member
+PUT {{baseUrl}}/api/members/6b1f7a9fcdac29eae20ea5a1
+Content-Type: application/json
+
+{
+  "name": "Ahmed Mohammed",
+  "email": "ahmed@example.com"
+}
+
+### Borrow book (use real IDs from create responses)
+POST {{baseUrl}}/api/loans
+Content-Type: application/json
+
+{
+  "bookId": "6b1f7a04cdac29eae20ea5a0",
+  "memberId": "6b1f7a9fcdac29eae20ea5a1"
+}
+
+### Get loans with book and member details
+GET {{baseUrl}}/api/loans
+
+### Return loan (replace with returned loan ObjectId)
+PUT {{baseUrl}}/api/loans/REPLACE_WITH_LOAN_ID
+Content-Type: application/json
+
+{
+  "returned": true
+}
